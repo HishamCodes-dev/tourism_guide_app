@@ -22,6 +22,7 @@ A Flutter app that lists tourist attractions in Egypt, shows details for each on
 
 ```bash
 flutter pub get
+flutter create .   # the android and ios folders are not in the repo; this regenerates them
 flutter run
 ```
 
