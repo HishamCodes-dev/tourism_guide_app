@@ -1,26 +1,36 @@
-تطبيق الدليل السياحي (Tourism Guide App)
-تطبيق هاتف ذكي متعدد المنصات مطوّر باستخدام إطار العمل Flutter ومرتبط بخدمات Firebase، يهدف إلى مساعدة المسافرين والسياح في استكشاف الوجهات السياحية والمعالم الأثرية وتخطيط رحلاتهم بسهولة.
+# Tourism Guide App
 
-نظرة عامة
-يقدم التطبيق دليلاً منظماً لأبرز المدن، المعالم التاريخية، المتاحف، والأماكن الطبيعية والترفيهية. يعتمد التطبيق على واجهة مستخدم بسيطة وسريعة الاستجابة، مع مزامنة البيانات لحظياً عبر الخدمات السحابية لتوفير تجربة استخدام سلسة وموثوقة.
+A Flutter app that lists tourist attractions in Egypt, shows details for each one, and keeps a favorites list per account.
 
-المميزات الرئيسية
-نظام المصادقة وإدارة الحسابات: إمكانية إنشاء حساب جديد، تسجيل الدخول، واستعادة كلمة المرور بأمان عبر Firebase Authentication.
+## What it does
 
-استكشاف الوجهات السياحية: عرض قوائم منظمة للأماكن السياحية مصنفة حسب المدينة ونوع النشاط.
+- Sign up and sign in with Firebase Authentication; the user record lives in Cloud Firestore
+- Explore screen with a search field, category filter and attraction cards built from a local data file
+- Details screen for each attraction, with the summary and image pulled from the Wikipedia REST API
+- Favorites kept per account in Firestore
+- Booking screen to pick a date and a number of tickets (no payment, no backend)
+- Profile screen with the account details
 
-البحث والتصفية المتقدمة: محرك بحث سريع يتيح الوصول لأي معلم سياحي بالاسم أو تصفية النتائج حسب الفئة.
+## Stack
 
-عرض التفاصيل الشاملة: صفحة مخصصة لكل معلم تعرض نبذة تعريفية، معرض صور، الموقع الجغرافي، وأبرز المعلومات التي تهم الزائر.
+- Flutter and Dart, Material 3
+- Provider for state (`AuthProvider`, `PopularProvider`)
+- Firebase: `firebase_core`, `firebase_auth`, `cloud_firestore`
+- `http` for the Wikipedia API, `url_launcher` for external links
 
-قائمة المفضلة: إمكانية حفظ الأماكن المفضلة في حساب المستخدم للرجوع إليها في أي وقت.
+## Run locally
 
-التقنيات والأدوات المستخدمة
-تطوير التطبيق: Flutter & Dart
+```bash
+flutter pub get
+flutter run
+```
 
-الخدمات السحابية وقواعد البيانات: Firebase (Authentication, Cloud Firestore, Firebase Storage)
+The app needs its own Firebase project first: add `google-services.json` for Android and `GoogleService-Info.plist` for iOS, since neither is in the repo.
 
-إدارة الحالة (State Management): Provider / Bloc
+## Structure
 
-هيكلة المشروع: تقسيم الملفات بشكل معياري (Modular Architecture) لسهولة الصيانة والتطوير.
-
+- `lib/screens/` splash, login, signup, home (Explore / Favorites / Profile), details, booking
+- `lib/provider/` auth state and the attractions/favorites state
+- `lib/services/wikipedia_service.dart` Wikipedia summary lookup
+- `lib/data/attractions_data.dart` the attraction list
+- `lib/models/`, `lib/widgets/`, `lib/constants/`
