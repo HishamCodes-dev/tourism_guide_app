@@ -1,0 +1,17 @@
+# Flutter and Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Editor files
+*.iml
+.idea/
+.vscode/
+
+# Word exports of documentation
+*.docx
+
+# OS files
+.DS_Store
